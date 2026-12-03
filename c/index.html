@@ -1,0 +1,115 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>案8 ボード＋サイドピーク型（Notion） | 公開待ち音源コックピット 第2弾</title><meta name="theme-color" content="#FFFFFF">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* モチーフ: Notion トップ画面の「Ramp HQ」（ビュータブ＋状態別ボード To-do/In progress/In review/Complete）とサイドピーク */
+*{box-sizing:border-box;min-width:0}
+:root{--ink:#191919;--mu:#787774;--ln:#E9E9E7;--bg2:#F7F7F5;--blue:#0075DE;
+ --t1:#F4F0F7;--t1c:#9065B0;--t2:#FBF3DB;--t2c:#C29343;--t3:#EDF3EC;--t3c:#448361}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.6 Inter,"Noto Sans JP",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.app{display:grid;grid-template-columns:1fr 560px;height:100vh}
+.page{overflow:auto;padding:56px 48px 60px 64px}
+.ic{width:52px;height:52px;border-radius:12px;background:var(--bg2);display:grid;place-items:center;font:700 22px Inter;color:var(--ink)}
+h1{font:700 32px/1.25 Inter,"Noto Sans JP";margin:14px 0 4px}
+.sub{color:var(--mu);margin:0 0 22px}
+.views{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;display:flex;align-items:center;gap:6px;padding:6px 8px 8px;color:var(--mu);font-size:14px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:hover{background:var(--bg2);border-radius:4px 4px 0 0}.tab.on{color:var(--ink);font-weight:500;border-color:var(--ink)}.tab:disabled{opacity:.4;cursor:default;background:none}
+.tab-c{font-size:12px;color:var(--mu)}.tab-w{font-size:12px;color:var(--t2c)}.tab-ok{display:none}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px;grid-auto-flow:row dense;align-items:start}
+.colh{display:flex;align-items:center;gap:8px;padding:0 2px 4px;font-size:13px;color:var(--mu)}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:1px 8px;border-radius:99px;font-size:13px}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s1{background:var(--t1);color:var(--t1c)}.s2{background:var(--t2);color:var(--t2c)}.s3{background:var(--t3);color:var(--t3c)}
+.lane{border-radius:10px;padding:8px;min-height:120px}.l1{background:#FAF8FB}.l2{background:#FDFAF2}.l3{background:#F6F9F6}
+.ep{display:block;width:100%;text-align:left;background:#fff;border-radius:8px;padding:10px 12px;box-shadow:0 0 0 1px #0F0F0F0F,0 2px 4px #0F0F0F0A;margin-bottom:8px}
+.ep:hover{background:#FCFCFB}.ep.on{box-shadow:0 0 0 2px var(--blue)}
+.ep-t{display:block;font-weight:500;line-height:1.5}
+.ep-m{display:flex;gap:8px;margin-top:6px;font-size:12px;color:var(--mu)}
+.ep-m b{font-weight:500;padding:0 6px;border-radius:4px;background:var(--bg2)}
+.peek{border-left:1px solid var(--ln);overflow:auto;box-shadow:-12px 0 32px -24px #0000004D}
+.pk-top{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;font-size:13px;color:var(--mu);border-bottom:1px solid var(--ln);position:sticky;top:0;background:#fff;z-index:3}
+
+.pk{padding:26px 40px 80px}
+.pk h2{font:700 24px/1.35 Inter,"Noto Sans JP";margin:0 0 14px}
+.prop{display:grid;grid-template-columns:128px 1fr;align-items:center;min-height:34px;font-size:14px}
+.prop>span:first-child{color:var(--mu);display:flex;align-items:center;gap:8px}
+
+.bd{display:inline-flex;align-items:center;gap:6px;padding:1px 8px;border-radius:99px;font-size:13px}.bd::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.bd.ok{background:var(--t3);color:var(--t3c)}.bd.ng{background:var(--t2);color:var(--t2c)}
+.qc{display:grid;grid-template-columns:128px 1fr auto;align-items:center;min-height:30px;font-size:14px}
+.qc-k{color:var(--mu);font-size:13px;padding-left:20px}.qc-v{font-weight:500;font-variant-numeric:tabular-nums}.qc-v small{color:var(--mu);font-weight:400;margin-left:4px}
+.qc-r{font-size:12px;padding:0 6px;border-radius:4px;background:var(--t3);color:var(--t3c)}.qc.ng .qc-r{background:#FDEBEC;color:#C4554D}
+.hr{height:1px;background:var(--ln);margin:18px 0}
+.h{font:600 15px Inter,"Noto Sans JP";margin:22px 0 8px;display:flex;align-items:baseline;gap:10px}.h small{font-weight:400;color:var(--mu);font-size:12px}.h .dirty{color:#C4554D}
+.pl{background:var(--bg2);border-radius:8px;padding:12px 14px}
+.wave{display:flex;align-items:center;gap:2px;height:40px;cursor:pointer}
+.wave i{flex:1;background:#D3D1CB;border-radius:1px}.wave i.on{background:var(--ink)}.wave i.pm{background:#C4554D!important}
+.tr{display:flex;align-items:center;gap:4px;margin-top:8px}
+.play{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.play::before{content:"";border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:2px}
+.play.is-play::before{border:0;width:9px;height:10px;margin:0;background:linear-gradient(90deg,currentColor 35%,transparent 35% 65%,currentColor 65%)}
+.k{font-size:13px;color:var(--mu);padding:3px 8px;border-radius:4px}.k:hover{background:#EBEAE6;color:var(--ink)}
+.clock{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.tt{display:flex;gap:10px;padding:4px 6px;border-radius:4px;cursor:pointer;margin:0 -6px}.tt:hover{background:var(--bg2)}
+.tt input,.ck input{display:none}.tt-k{font-size:12px;color:var(--mu);width:34px;flex:none;padding-top:2px}.tt.on .tt-v{font-weight:600}.tt.on .tt-k{color:var(--blue)}
+.ck{display:flex;align-items:center;gap:8px;padding:3px 0;cursor:pointer}
+.ck-box{width:16px;height:16px;border:1.5px solid #9B9A97;border-radius:3px;display:grid;place-items:center}.ck.on .ck-box{background:var(--blue);border-color:var(--blue)}
+.ck.on .ck-box::after{content:"";width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}.ck.on .ck-l{color:var(--mu);text-decoration:line-through}
+.para{padding:6px 8px;margin:0 -8px;border-radius:4px}.para.now{background:#E7F3F8}
+.para-h{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mu)}.para-sp{order:-1;font-weight:600;color:var(--ink)}.para-t:hover{color:var(--blue)}
+.popi-add{margin-left:auto;font-size:12px;color:var(--mu);opacity:0}.para:hover .popi-add{opacity:1}
+.para p{margin:2px 0 0;line-height:1.85}
+.popi{display:inline-flex;align-items:center;margin:0 3px;padding:0 1px 0 6px;border-radius:4px;background:#FDEBEC;color:#C4554D;font-size:12px;line-height:1.8;vertical-align:1px}
+.popi b{font-weight:600;margin-right:2px}.popi button{width:20px;border-radius:3px}.popi button:hover,.popi button:focus-visible{background:#F8D5D7;outline:0}
+.back{display:none}
+@media(max-width:1180px){.app{grid-template-columns:1fr 460px}.page{padding:40px 28px}.board{grid-template-columns:1fr}}
+@media(max-width:760px){.app{display:block;height:auto}.peek{border:0;border-top:1px solid var(--ln)}.pk{padding:22px 16px}.page{padding:28px 16px}.prop,.qc{grid-template-columns:110px 1fr auto}}
+</style></head><body>
+<div class="app">
+ <main class="page">
+  <div class="ic">♪</div>
+  <h1>公開待ち音源</h1>
+  <p class="sub">全番組で要確認 <span data-f="alltodo"></span> 本。カードを押すと右に開きます。</p>
+  <nav class="views" data-tabs></nav>
+  <div class="board">
+   <div><div class="colh"><span class="tag s1">検品NG</span><span data-n="1">0</span></div><div class="lane l1" data-lane="1"></div></div>
+   <div><div class="colh"><span class="tag s2">確認中</span><span data-n="2">0</span></div><div class="lane l2" data-lane="2"></div></div>
+   <div><div class="colh"><span class="tag s3">準備完了</span><span data-n="3">0</span></div><div class="lane l3" data-lane="3"></div></div>
+  </div>
+  <div data-list hidden></div>
+ </main>
+ <aside class="peek">
+  <div class="pk-top"><span data-f="show"></span><span>/</span><span data-f="no"></span></div>
+  <div class="pk">
+   <h2 data-f="title"></h2>
+   <div class="prop"><span>状態</span><span data-badge></span></div>
+   <div class="prop"><span>公開予定</span><span data-f="date"></span></div>
+   <div class="prop"><span>長さ</span><span data-f="dur"></span></div>
+   <div class="prop"><span>検品</span><span>自動計測</span></div>
+   <div data-qc></div>
+   <div class="hr"></div>
+   <div class="pl"><div class="wave" data-wave="84" data-bar></div>
+    <div class="tr"><button class="play" data-play></button><button class="k" data-skip="-15">−15秒</button><button class="k" data-skip="15">+15秒</button><button class="k" data-speed></button><span class="clock"><span data-time></span> / <span data-f="dur"></span></span></div></div>
+   <div class="h">タイトル案</div><div data-titles></div>
+   <div class="h">概要文</div><p style="margin:0" data-f="desc"></p>
+   <div class="h">確認チェック <small data-cknum></small></div><div data-checks></div>
+   <div class="h">書き起こし <small>ポピ音 <span data-popi-count></span>か所</small><small data-popi-dirty></small></div>
+   <div data-tx></div>
+  </div>
+ </aside>
+</div>
+<script>
+/* 状態3段: 検品NG → 確認中（検品OK・チェック未了）→ 準備完了。data-list に描いた札を各レーンへ配る */
+const QOK=e=>Math.abs(e.qc.lufs+16)<=1&&e.qc.tp<=-1&&e.qc.sil<=3&&e.qc.noise<=-60;
+const st=e=>!QOK(e)?1:CORE.ready(e)?3:2;
+window.TPL={item:(e,i,on)=>`<button class="ep${on?' on':''}" data-ep="${i}" data-st="${st(e)}"><span class="ep-t">${e.titles[CORE.S.pick[e.id]]}</span><span class="ep-m"><b>${e.no}</b>${CORE.when(e.date)}</span></button>`};
+addEventListener('DOMContentLoaded',()=>{const L=document.querySelector('[data-list]');
+ const deal=()=>{const c={1:0,2:0,3:0};document.querySelectorAll('[data-lane]').forEach(l=>l.innerHTML='');
+  [...L.children].forEach(b=>{const s=b.dataset.st;c[s]++;document.querySelector(`[data-lane="${s}"]`).appendChild(b.cloneNode(true))});
+  for(const k in c)document.querySelector(`[data-n="${k}"]`).textContent=c[k]};
+ new MutationObserver(deal).observe(L,{childList:true});});
+</script>
+<script src="../data.js"></script><script src="../core.js"></script>
+</body></html>

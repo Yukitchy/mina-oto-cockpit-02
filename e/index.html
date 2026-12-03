@@ -1,0 +1,91 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>案10 スタジオ舞台型（Riverside） | 公開待ち音源コックピット 第2弾</title><meta name="theme-color" content="#1D1D1D">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* モチーフ: Riverside トップ画面（暗いスタジオ写真の舞台に白の極太見出し、チェック枠つきの用途チップ、紫のピル型ボタン） */
+*{box-sizing:border-box;min-width:0}
+:root{--cb:#1D1D1D;--vi:#9671FF;--iris:#AD98FA;--lav:#F2EEFF;--per:#EAE3FF;--mu:#6B6B6B;--ln:#E8E8E8;--m:"IBM Plex Mono",monospace}
+body{margin:0;background:#fff;color:var(--cb);font:15px/1.65 Inter,"Noto Sans JP",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.stage{background:radial-gradient(120% 140% at 85% 20%,#3A2E2A 0,#1D1D1D 55%,#121212 100%);color:#fff}
+.in{max-width:1360px;margin:0 auto;padding:0 40px}
+.nav{display:flex;align-items:center;gap:18px;height:60px;font-size:14px}
+.logo{display:flex;align-items:center;gap:10px;font:800 14px Inter;letter-spacing:.14em}.logo i{width:18px;height:18px;border-radius:4px;background:#fff}
+.nav .r{margin-left:auto;border:1px solid #FFFFFF66;border-radius:99px;padding:5px 14px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}
+.tab{display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 10px;border-radius:99px;background:#FFFFFF1A;border:1px solid #FFFFFF26;color:#fff;font-size:14px;white-space:nowrap}
+.tab::before{content:"";width:13px;height:13px;border:1.5px solid #FFFFFFB3;border-radius:3px;flex:none}
+.tab.on{background:#fff;color:var(--cb)}.tab.on::before{background:var(--vi);border-color:var(--vi);box-shadow:inset 0 0 0 2px #fff}
+.tab:disabled{opacity:.35;cursor:default}.tab-c{font:500 12px var(--m);opacity:.7}.tab-w{font-size:12px;color:var(--iris);font-weight:600}.tab.on .tab-w{color:var(--vi)}.tab-ok{display:none}
+.hero{display:grid;grid-template-columns:1fr 330px;gap:48px;align-items:end;padding-bottom:28px}
+.kick{font:500 13px var(--m);color:#FFFFFFA6;margin-bottom:10px}
+h1{font:900 46px/1.22 "Noto Sans JP";margin:0 0 14px;letter-spacing:-.01em}
+.lead{color:#FFFFFFC7;margin:0;max-width:720px}
+.when{border-left:1px solid #FFFFFF33;padding-left:24px;display:flex;flex-direction:column;gap:12px}
+.when div{display:flex;justify-content:space-between;font-size:14px;color:#FFFFFFA6}.when b{color:#fff;font-weight:600}
+.bd{display:inline-block;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:600}.bd.ng{background:#FFFFFF1F;color:#fff;box-shadow:inset 0 0 0 1px var(--iris)}.bd.ok{background:var(--vi);color:#fff}
+.deck{border-top:1px solid #FFFFFF26;padding:18px 0 26px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.ctl{display:flex;align-items:center;gap:6px}
+.play{display:inline-flex;align-items:center;gap:10px;background:var(--vi);color:#fff;border-radius:99px;padding:11px 22px 11px 18px;font-weight:600}
+.play::before{content:"";border-left:10px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.play::after{content:"再生"}.play.is-play::after{content:"停止"}
+.play.is-play::before{border:0;width:10px;height:12px;background:linear-gradient(90deg,currentColor 35%,transparent 35% 65%,currentColor 65%)}
+.sk{font:500 13px var(--m);color:#FFFFFFB3;padding:8px}.sk:hover{color:#fff}
+.wv{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.wave{display:flex;align-items:center;gap:2px;height:56px;cursor:pointer}
+.wave i{flex:1;background:#FFFFFF33;border-radius:2px}.wave i.on{background:#fff}.wave i.pm{background:var(--vi)!important}
+.clock{font:500 13px var(--m);color:#FFFFFFB3;white-space:nowrap}
+.eps{display:flex;gap:12px;padding:22px 0;border-bottom:1px solid var(--ln);overflow-x:auto}
+.ep{flex:0 0 280px;text-align:left;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 8px}
+.ep:hover{border-color:var(--iris)}.ep.on{border-color:var(--vi);background:var(--lav)}
+.ep-no{font:500 12px var(--m);color:var(--mu)}.ep .bd{grid-row:1;grid-column:2;font-size:12px;padding:0 9px}.ep .bd.ng{background:var(--per);color:#5B3FC4;box-shadow:none}
+.ep-t{grid-column:1/-1;font-weight:600;line-height:1.5}.ep-d{grid-column:1/-1;font-size:12px;color:var(--mu)}
+.body{display:grid;grid-template-columns:400px 1fr;gap:48px;padding:30px 0 80px}
+.lb{font-weight:800;font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}.lb small{font-weight:500;color:var(--mu);font-size:12px}
+.blk{margin-bottom:30px}
+.tt{display:flex;gap:10px;padding:9px 14px;border:1px solid var(--ln);border-radius:12px;cursor:pointer;margin-bottom:6px}
+.tt input,.ck input{display:none}.tt-k{font-size:12px;color:var(--mu);width:34px;flex:none;padding-top:2px}.tt.on{border-color:var(--vi);background:var(--lav);font-weight:600}.tt.on .tt-k{color:var(--vi)}
+.qcs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qc{border-radius:12px;background:#F6F6F6;padding:10px 14px}
+.qc-k{display:block;font-size:12px;color:var(--mu)}.qc-v{font:800 20px Inter;font-variant-numeric:tabular-nums}.qc-v small{font:500 12px Inter;color:var(--mu);margin-left:3px}.qc-r{display:block;font:500 12px var(--m);color:var(--mu)}
+.qc.ng{background:var(--per)}.qc.ng .qc-v{color:#5B3FC4}
+.ck{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer}
+.ck-box{width:18px;height:18px;border:1.5px solid #B5B5B5;border-radius:4px;display:grid;place-items:center}.ck.on .ck-box{background:var(--vi);border-color:var(--vi)}
+.ck.on .ck-box::after{content:"";width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.txw{border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.txh{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--ln);background:#FAFAFA;font-size:13px;color:var(--mu)}.txh b{color:var(--cb);font-size:15px}.txh .dirty{color:#5B3FC4;font-weight:600}
+.tx{padding:6px 22px 30px}
+.para{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid #F0F0F0}
+.para-h{display:flex;flex-direction:column;gap:2px;font-size:13px}.para-sp{order:-1;font-weight:600}.para-t{text-align:left;font:500 12px var(--m);color:var(--mu)}.para-t:hover{color:var(--vi)}
+.popi-add{text-align:left;font-size:12px;color:var(--vi);font-weight:600;opacity:0;margin-top:2px}.para:hover .popi-add{opacity:1}
+.para p{margin:0;line-height:1.95}.para.now{background:linear-gradient(90deg,var(--lav),transparent 70%);margin:0 -22px;padding-left:22px;padding-right:22px}
+.popi{display:inline-flex;align-items:center;margin:0 4px;padding:0 2px 0 9px;border-radius:99px;background:var(--vi);color:#fff;font-size:12px;font-weight:600;line-height:1.9;vertical-align:1px}
+.popi b{margin-right:3px}.popi button{width:22px;border-radius:99px}.popi button:hover,.popi button:focus-visible{background:#FFFFFF40;outline:0}
+.back{display:none}
+@media(max-width:1100px){.hero{grid-template-columns:1fr}.when{border:0;padding:0}.body{grid-template-columns:1fr}h1{font-size:38px}}
+@media(max-width:760px){.in{padding:0 16px}h1{font-size:28px}.deck{grid-template-columns:1fr}.para{grid-template-columns:1fr;gap:4px}.para-h{flex-direction:row;gap:10px}.qcs{grid-template-columns:1fr}}
+</style></head><body>
+<section class="stage"><div class="in">
+ <div class="nav"><span class="logo"><i></i>公開待ち音源</span><span class="r">全番組で要確認 <span data-f="alltodo"></span> 本</span></div>
+ <nav class="chips" data-tabs></nav>
+ <div class="hero">
+  <div><div class="kick"><span data-f="show"></span> <span data-f="no"></span></div><h1 data-f="title"></h1><p class="lead" data-f="desc"></p></div>
+  <div class="when"><div><span>状態</span><span data-badge></span></div><div><span>公開予定</span><b data-f="date"></b></div><div><span>長さ</span><b data-f="dur"></b></div><div><span>確認</span><b data-cknum></b></div></div>
+ </div>
+ <div class="deck"><div class="ctl"><button class="play" data-play></button><button class="sk" data-skip="-15">−15</button><button class="sk" data-skip="15">+15</button><button class="sk" data-speed></button></div>
+  <div class="wv"><div class="wave" data-wave="120" data-bar></div><span class="clock"><span data-time></span> / <span data-f="dur"></span></span></div></div>
+</div></section>
+<div class="in">
+ <nav class="eps" data-list></nav>
+ <div class="body">
+  <div>
+   <div class="blk"><div class="lb">タイトル案</div><div data-titles></div></div>
+   <div class="blk"><div class="lb">検品<small>紫＝基準外</small></div><div class="qcs" data-qc></div></div>
+   <div class="blk"><div class="lb">確認チェック<small data-cknum></small></div><div data-checks></div></div>
+  </div>
+  <div class="txw"><div class="txh"><b>書き起こし</b><span>ポピ音 <span data-popi-count></span>か所</span><span data-popi-dirty></span></div><div class="tx" data-tx></div></div>
+ </div>
+</div>
+<script>window.TPL={item:(e,i,on)=>`<button class="ep${on?' on':''}" data-ep="${i}"><span class="ep-no">${e.no}</span>${CORE.ready(e)?'<span class="bd ok">準備完了</span>':'<span class="bd ng">要確認</span>'}<span class="ep-t">${e.titles[CORE.S.pick[e.id]]}</span><span class="ep-d">${CORE.when(e.date)}</span></button>`};</script>
+<script src="../data.js"></script><script src="../core.js"></script>
+</body></html>
