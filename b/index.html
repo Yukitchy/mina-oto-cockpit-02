@@ -7,7 +7,7 @@
 :root{--bg:#F2F0EB;--ink:#2A2326;--mu:#7C7479;--ln:#E3E3E2;--vi:#714CB6;--li:#D4C7FF;--wine:#421D24;--card:#FFFFFFD9}
 body{margin:0;background:linear-gradient(180deg,#E7E1F5 0,var(--bg) 340px);color:var(--ink);font:14px/1.6 Inter,"Noto Sans JP",sans-serif;min-height:100vh}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.w{max-width:1360px;margin:0 auto;padding:22px 32px 60px}
+.w{max-width:1800px;margin:0 auto;padding:22px 32px 60px}
 .brand{display:flex;align-items:center;gap:10px;font:600 13px Inter;letter-spacing:.12em;color:var(--wine)}
 .brand i{width:20px;height:20px;border-radius:6px;background:var(--wine)}
 .brand span{margin-left:auto;letter-spacing:0;font-weight:500;color:var(--mu)}
@@ -24,7 +24,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ep-p{color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ep-d{color:var(--mu);font-size:13px;text-align:right}
 .bd{justify-self:end;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
 .bd.ng{background:#EEE7FF;color:var(--vi)}.bd.ok{background:#E2EEE6;color:#1F6B45}
-.two{display:grid;grid-template-columns:440px 1fr;gap:20px;margin-top:20px;align-items:start}
+.two{display:grid;grid-template-columns:440px 1fr;gap:20px;margin-top:20px;align-items:stretch;height:calc(100vh - 262px);min-height:520px}.two>.card:first-child{overflow:auto}
 .card{background:var(--card);border:1px solid #fff;border-radius:16px;box-shadow:0 12px 32px -20px #421D2433;padding:20px 22px}
 .lb{font-size:12px;color:var(--mu);margin:20px 0 8px}.lb:first-child{margin-top:0}
 .ttl{font:600 20px/1.45 Inter,"Noto Sans JP";margin:0 0 12px}
@@ -52,7 +52,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ck-box{width:18px;height:18px;border-radius:50%;border:1.5px solid #BDB5BA;display:grid;place-items:center}.ck.on .ck-box{background:var(--vi);border-color:var(--vi)}
 .ck.on .ck-box::after{content:"";width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .ck.on .ck-l{color:var(--mu);text-decoration:line-through}
-.doc{padding:0;position:relative;display:flex;flex-direction:column;max-height:calc(100vh - 40px);position:sticky;top:20px}
+.doc{padding:0;position:relative;display:flex;flex-direction:column;min-height:0}
 .doc-h{display:flex;align-items:center;gap:10px;padding:16px 24px;border-bottom:1px solid var(--ln);font-size:13px;font-weight:600}
 .doc-h span{margin-left:auto;font-weight:400;color:var(--mu)}.doc-h .dirty{color:var(--vi);font-weight:600}
 .tx{padding:8px 24px 96px;overflow:auto}
@@ -66,8 +66,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:#FFFFFFF2;border:1px solid var(--ln);border-radius:99px;padding:6px 8px 6px 16px;font-size:13px;box-shadow:0 8px 24px -12px #421D2440;white-space:nowrap}
 .bar b{font-weight:600}.bar .sep{width:1px;height:18px;background:var(--ln);margin:0 8px}
 .back{display:none}
-@media(max-width:1100px){.two{grid-template-columns:1fr}.doc{position:static;max-height:none}.ep{grid-template-columns:48px 1fr 110px 90px}.ep-p{display:none}}
-@media(max-width:760px){.w{padding:16px}.ep{grid-template-columns:44px 1fr;gap:4px 10px}.ep-d{text-align:left;grid-column:2}.bd{grid-column:2;justify-self:start}.qcs{grid-template-columns:1fr}.bar{position:static;transform:none;margin:0 16px 16px;white-space:normal}}
+@media(max-width:1100px){.two{grid-template-columns:1fr}.two{height:auto}.doc{position:static;max-height:none}.ep{grid-template-columns:48px 1fr 110px 90px}.ep-p{display:none}}
+@media(max-width:760px){.two{height:auto}.w{padding:16px}.ep{grid-template-columns:44px 1fr;gap:4px 10px}.ep-d{text-align:left;grid-column:2}.bd{grid-column:2;justify-self:start}.qcs{grid-template-columns:1fr}.bar{position:static;transform:none;margin:0 16px 16px;white-space:normal}}
 </style></head><body><div class="w">
 <div class="brand"><i></i>公開待ち音源<span>全番組で要確認 <b data-f="alltodo"></b> 本</span></div>
 <section class="inbox"><nav class="split" data-tabs></nav><div data-list></div></section>
@@ -79,10 +79,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="lb">プレイヤー</div>
   <div class="wave" data-wave="72" data-bar></div>
   <div class="tr"><button class="play" data-play></button><button class="k" data-skip="-15">−15秒</button><button class="k" data-skip="15">+15秒</button><button class="k" data-speed></button><span class="clock"><span data-time></span> / <span data-f="dur"></span></span></div>
+  <div class="lb">確認チェック <span data-cknum></span></div><div data-checks></div>
   <div class="lb">検品</div><div class="qcs" data-qc></div>
   <div class="lb">タイトル案</div><div data-titles></div>
   <div class="lb">概要文</div><p style="margin:0" data-f="desc"></p>
-  <div class="lb">確認チェック <span data-cknum></span></div><div data-checks></div>
  </section>
  <section class="card doc">
   <div class="doc-h">書き起こし<span data-popi-dirty></span></div>

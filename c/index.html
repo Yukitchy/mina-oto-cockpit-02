@@ -8,8 +8,8 @@
  --t1:#F4F0F7;--t1c:#9065B0;--t2:#FBF3DB;--t2c:#C29343;--t3:#EDF3EC;--t3c:#448361}
 body{margin:0;background:#fff;color:var(--ink);font:14px/1.6 Inter,"Noto Sans JP",sans-serif}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.app{display:grid;grid-template-columns:1fr 560px;height:100vh}
-.page{overflow:auto;padding:56px 48px 60px 64px}
+.app{display:grid;grid-template-columns:340px 1fr;height:100vh}
+.page{overflow:auto;padding:32px 24px 40px 32px}
 .ic{width:52px;height:52px;border-radius:12px;background:var(--bg2);display:grid;place-items:center;font:700 22px Inter;color:var(--ink)}
 h1{font:700 32px/1.25 Inter,"Noto Sans JP";margin:14px 0 4px}
 .sub{color:var(--mu);margin:0 0 22px}
@@ -17,21 +17,21 @@ h1{font:700 32px/1.25 Inter,"Noto Sans JP";margin:14px 0 4px}
 .tab{flex:none;display:flex;align-items:center;gap:6px;padding:6px 8px 8px;color:var(--mu);font-size:14px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tab:hover{background:var(--bg2);border-radius:4px 4px 0 0}.tab.on{color:var(--ink);font-weight:500;border-color:var(--ink)}.tab:disabled{opacity:.4;cursor:default;background:none}
 .tab-c{font-size:12px;color:var(--mu)}.tab-w{font-size:12px;color:var(--t2c)}.tab-ok{display:none}
-.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px;grid-auto-flow:row dense;align-items:start}
+.board{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px;grid-auto-flow:row dense;align-items:start}
 .colh{display:flex;align-items:center;gap:8px;padding:0 2px 4px;font-size:13px;color:var(--mu)}
 .tag{display:inline-flex;align-items:center;gap:6px;padding:1px 8px;border-radius:99px;font-size:13px}
 .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .s1{background:var(--t1);color:var(--t1c)}.s2{background:var(--t2);color:var(--t2c)}.s3{background:var(--t3);color:var(--t3c)}
-.lane{border-radius:10px;padding:8px;min-height:120px}.l1{background:#FAF8FB}.l2{background:#FDFAF2}.l3{background:#F6F9F6}
+.lane{border-radius:10px;padding:8px;min-height:44px}.l1{background:#FAF8FB}.l2{background:#FDFAF2}.l3{background:#F6F9F6}
 .ep{display:block;width:100%;text-align:left;background:#fff;border-radius:8px;padding:10px 12px;box-shadow:0 0 0 1px #0F0F0F0F,0 2px 4px #0F0F0F0A;margin-bottom:8px}
 .ep:hover{background:#FCFCFB}.ep.on{box-shadow:0 0 0 2px var(--blue)}
 .ep-t{display:block;font-weight:500;line-height:1.5}
 .ep-m{display:flex;gap:8px;margin-top:6px;font-size:12px;color:var(--mu)}
 .ep-m b{font-weight:500;padding:0 6px;border-radius:4px;background:var(--bg2)}
-.peek{border-left:1px solid var(--ln);overflow:auto;box-shadow:-12px 0 32px -24px #0000004D}
-.pk-top{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;font-size:13px;color:var(--mu);border-bottom:1px solid var(--ln);position:sticky;top:0;background:#fff;z-index:3}
+.peek{border-left:1px solid var(--ln);overflow:hidden;display:flex;flex-direction:column;min-height:0;box-shadow:-12px 0 32px -24px #0000004D}
+.pk-top{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;font-size:13px;color:var(--mu);border-bottom:1px solid var(--ln);flex:none;background:#fff;z-index:3}
 
-.pk{padding:26px 40px 80px}
+.pk{flex:1;min-height:0;display:grid;grid-template-columns:minmax(380px,520px) 1fr}.pk>div{overflow:auto;padding:22px 32px 40px}.pk>div+div{border-left:1px solid var(--ln)}
 .pk h2{font:700 24px/1.35 Inter,"Noto Sans JP";margin:0 0 14px}
 .prop{display:grid;grid-template-columns:128px 1fr;align-items:center;min-height:34px;font-size:14px}
 .prop>span:first-child{color:var(--mu);display:flex;align-items:center;gap:8px}
@@ -64,8 +64,8 @@ h1{font:700 32px/1.25 Inter,"Noto Sans JP";margin:14px 0 4px}
 .popi{display:inline-flex;align-items:center;margin:0 3px;padding:0 1px 0 6px;border-radius:4px;background:#FDEBEC;color:#C4554D;font-size:12px;line-height:1.8;vertical-align:1px}
 .popi b{font-weight:600;margin-right:2px}.popi button{width:20px;border-radius:3px}.popi button:hover,.popi button:focus-visible{background:#F8D5D7;outline:0}
 .back{display:none}
-@media(max-width:1180px){.app{grid-template-columns:1fr 460px}.page{padding:40px 28px}.board{grid-template-columns:1fr}}
-@media(max-width:760px){.app{display:block;height:auto}.peek{border:0;border-top:1px solid var(--ln)}.pk{padding:22px 16px}.page{padding:28px 16px}.prop,.qc{grid-template-columns:110px 1fr auto}}
+@media(max-width:1180px){.app{grid-template-columns:280px 1fr}.pk{grid-template-columns:1fr}.pk>div+div{border:0}}
+@media(max-width:760px){.app{display:block;height:auto}.peek{overflow:visible}.pk{display:block}.pk>div{padding:22px 16px}.peek{border:0;border-top:1px solid var(--ln)}.pk{padding:22px 16px}.page{padding:28px 16px}.prop,.qc{grid-template-columns:110px 1fr auto}}
 </style></head><body>
 <div class="app">
  <main class="page">
@@ -82,7 +82,7 @@ h1{font:700 32px/1.25 Inter,"Noto Sans JP";margin:14px 0 4px}
  </main>
  <aside class="peek">
   <div class="pk-top"><span data-f="show"></span><span>/</span><span data-f="no"></span></div>
-  <div class="pk">
+  <div class="pk"><div>
    <h2 data-f="title"></h2>
    <div class="prop"><span>状態</span><span data-badge></span></div>
    <div class="prop"><span>公開予定</span><span data-f="date"></span></div>
@@ -92,12 +92,13 @@ h1{font:700 32px/1.25 Inter,"Noto Sans JP";margin:14px 0 4px}
    <div class="hr"></div>
    <div class="pl"><div class="wave" data-wave="84" data-bar></div>
     <div class="tr"><button class="play" data-play></button><button class="k" data-skip="-15">−15秒</button><button class="k" data-skip="15">+15秒</button><button class="k" data-speed></button><span class="clock"><span data-time></span> / <span data-f="dur"></span></span></div></div>
+   <div class="h">確認チェック <small data-cknum></small></div><div data-checks></div>
    <div class="h">タイトル案</div><div data-titles></div>
    <div class="h">概要文</div><p style="margin:0" data-f="desc"></p>
-   <div class="h">確認チェック <small data-cknum></small></div><div data-checks></div>
-   <div class="h">書き起こし <small>ポピ音 <span data-popi-count></span>か所</small><small data-popi-dirty></small></div>
+   </div><div>
+   <div class="h" style="margin-top:0">書き起こし <small>ポピ音 <span data-popi-count></span>か所</small><small data-popi-dirty></small></div>
    <div data-tx></div>
-  </div>
+  </div></div>
  </aside>
 </div>
 <script>
